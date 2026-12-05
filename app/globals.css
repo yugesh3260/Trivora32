@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 224 45% 5%;
+    --foreground: 220 25% 92%;
+    --card: 223 38% 8%;
+    --card-foreground: 220 25% 92%;
+    --popover: 223 38% 7%;
+    --popover-foreground: 220 25% 92%;
+    --primary: 186 90% 56%;
+    --primary-foreground: 224 45% 6%;
+    --secondary: 223 30% 13%;
+    --secondary-foreground: 220 25% 90%;
+    --muted: 223 30% 12%;
+    --muted-foreground: 220 15% 62%;
+    --accent: 252 80% 66%;
+    --accent-foreground: 224 45% 6%;
+    --destructive: 0 72% 56%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 152 65% 48%;
+    --warning: 38 92% 56%;
+    --border: 223 28% 16%;
+    --input: 223 28% 18%;
+    --ring: 186 90% 56%;
+    --chart-1: 186 90% 56%;
+    --chart-2: 252 80% 66%;
+    --chart-3: 152 65% 48%;
+    --chart-4: 38 92% 56%;
+    --chart-5: 0 72% 60%;
+    --radius: 0.75rem;
+    --sidebar: 224 42% 6.5%;
+    --surface: 223 36% 9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  ::selection {
+    background: hsl(186 90% 56% / 0.25);
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: hsl(var(--card) / 0.7);
+    backdrop-filter: blur(12px);
+  }
+  .text-glow-cyan {
+    text-shadow: 0 0 24px hsl(186 90% 56% / 0.45);
+  }
+  .scrollbar-slim::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-slim::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 9999px;
+  }
+  .scrollbar-slim::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
